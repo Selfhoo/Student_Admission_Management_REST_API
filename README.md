@@ -1,6 +1,6 @@
 # Student Admission Management REST API
 
-A clean, modular REST API built with **FastAPI**, **Pydantic v2**, and **SQLAlchemy ORM** (SQLite) for managing student admissions.
+A clean, modular REST API built with FastAPI, Pydantic v2, and SQLAlchemy ORM (SQLite) for managing student admissions.
 
 ## Tech Stack
 - Python 3.12+
@@ -58,3 +58,12 @@ A clean, modular REST API built with **FastAPI**, **Pydantic v2**, and **SQLAlch
   "year": 1
 }
 ```
+
+## Postman Collection
+
+A ready-to-use Postman Collection v2.1 file is included in this repository: `Student Admission API.postman_collection`.
+
+To use it:
+1. Open Postman (Desktop app or VS Code extension).
+2. Click Import and select `Student Admission API.postman_collection`.
+3. Start the server (`uvicorn main:app --reload`) and run the requests.
