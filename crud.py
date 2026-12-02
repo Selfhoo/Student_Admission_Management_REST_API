@@ -11,7 +11,7 @@ def get_student_by_email(db: Session, email: str) -> models.Student | None:
     return db.query(models.Student).filter(models.Student.email == email).first()
 
 def get_all_students(db: Session) -> list[models.Student]:
-    return db.query(models.Student).all
+    return db.query(models.Student).all()
 
 def create_student(db: Session, student_data: schema.StudentCreate)  -> models.Student:
     new_student = models.Student(**student_data.model_dump())
@@ -38,7 +38,7 @@ def delete_student(db: Session, db_student: models.Student) -> None:
     db.commit()
 
 def get_student_statistics(db: Session) -> dict:
-    total = db.query(func.count(models.Student.id)).scaler() or 0
+    total = db.query(func.count(models.Student.id)).scalar() or 0
 
     rows = (
         db.query(models.Student.year, func.count(models.Student.id))
@@ -50,7 +50,7 @@ def get_student_statistics(db: Session) -> dict:
     for year,count in rows:
         per_year[year] = count
 
-    return {"total_students": total, "students:per_year": per_year}
+    return {"total_students": total, "students_per_year": per_year}
 
 
 

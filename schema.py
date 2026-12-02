@@ -22,7 +22,7 @@ class StudentBase(BaseModel):
             raise ValueError("Phone number must be exaclty 10 digits (numbers only)")
         return cleaned
 
-    @field_validator
+    @field_validator("email")
     @classmethod
     def normalize_email(Cls, value: EmailStr) -> str:
         return str(value).lower()
@@ -33,7 +33,7 @@ class StudentCreate(StudentBase):
 class StudentUpdate(StudentBase):
     pass 
 
-class StudentReponse(StudentBase):
+class StudentResponse(StudentBase):
     pass 
 
     id: int
@@ -44,7 +44,6 @@ class StudentReponse(StudentBase):
 
 class StudentStatistics(BaseModel):
 
-    total_students = int
-    students_per_year = dict[int, int]
+    total_students: int
+    students_per_year: dict[int, int]
 
-    
